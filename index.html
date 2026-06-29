@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Particle System — Hand Tracking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Main particle rendering canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Hidden webcam video element (used by MediaPipe) -->
+  <video id="webcam" playsinline autoplay muted style="display:none;"></video>
+
+  <!-- Debug overlay: hand landmarks -->
+  <canvas id="debug-canvas" width="200" height="150"></canvas>
+
+  <!-- Center number display (faint, particles are the primary visual) -->
+  <div id="number-display">0</div>
+
+  <!-- MediaPipe Hands + Camera from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
+          crossorigin="anonymous"></script>
+
+  <!-- Application scripts (order matters: dependencies first) -->
+  <script src="js/particles.js"></script>
+  <script src="js/number-mask.js"></script>
+  <script src="js/hand-tracking.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
